@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: CarritoWidget(),
+      home: ShoppingCartWidget(),
     );
   }
 }
@@ -22,103 +22,97 @@ class MyApp extends StatelessWidget {
 /// =======================
 /// MODELO: PRODUCTO
 /// =======================
-class Producto {
-  final String nombre;
-  final double precio;
+class Product {
+  final String name;
+  final double price;
 
-  Producto({required this.nombre, required this.precio});
+  Product({required this.name, required this.price});
 }
 
 /// =======================
 /// LÓGICA DE NEGOCIO: CARRITO
 /// =======================
-class Carrito {
-  final List<Producto> _productos = [];
+class ShoppingCart {
+  final List<Product> _products = [];
 
-  void agregarProducto(Producto producto) {
-    _productos.add(producto);
+  void addProduct(Product product) {
+    _products.add(product);
   }
 
-  void eliminarProducto() {
-    if (_productos.isNotEmpty) {
-      _productos.removeLast();
+  void removeProduct() {
+    if (_products.isNotEmpty) {
+      _products.removeLast();
     }
   }
 
-  int obtenerCantidad() {
-    return _productos.length;
+  int getQuantity() {
+    return _products.length;
   }
 
-  double obtenerTotal() {
-    return _productos.fold(0, (total, producto) => total + producto.precio);
+  double getTotal() {
+    return _products.fold(0, (total, product) => total + product.price);
   }
 }
 
 /// =======================
 /// WIDGET CON ESTADO
 /// =======================
-class CarritoWidget extends StatefulWidget {
-  const CarritoWidget({Key? key}) : super(key: key);
+class ShoppingCartWidget extends StatefulWidget {
+  const ShoppingCartWidget({Key? key}) : super(key: key);
 
   @override
-  State<CarritoWidget> createState() => _CarritoWidgetState();
+  State<ShoppingCartWidget> createState() => _ShoppingCartWidgetState();
 }
 
-class _CarritoWidgetState extends State<CarritoWidget> {
-  final Carrito carrito = Carrito();
+class _ShoppingCartWidgetState extends State<ShoppingCartWidget> {
+  final ShoppingCart cart = ShoppingCart();
 
-  final Producto productoDemo = Producto(
-    nombre: "Audífonos Gamer",
-    precio: 250000,
-  );
+  final Product demoProduct = Product(name: "Gaming Headphones", price: 250000);
 
-  void _agregarProducto() {
+  void _addProduct() {
     setState(() {
-      carrito.agregarProducto(productoDemo);
+      cart.addProduct(demoProduct);
     });
   }
 
-  void _eliminarProducto() {
+  void _removeProduct() {
     setState(() {
-      carrito.eliminarProducto();
+      cart.removeProduct();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Carrito de Compras"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Shopping Cart"), centerTitle: true),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Cantidad de productos: ${carrito.obtenerCantidad()}",
+              "Product quantity: ${cart.getQuantity()}",
               style: const TextStyle(fontSize: 20),
             ),
 
             const SizedBox(height: 10),
 
             Text(
-              "Total: \$${carrito.obtenerTotal().toStringAsFixed(0)}",
+              "Total: \$${cart.getTotal().toStringAsFixed(0)}",
               style: const TextStyle(fontSize: 20),
             ),
 
             const SizedBox(height: 30),
 
             ElevatedButton(
-              onPressed: _agregarProducto,
-              child: const Text("Agregar producto"),
+              onPressed: _addProduct,
+              child: const Text("Add product"),
             ),
 
             const SizedBox(height: 10),
 
             ElevatedButton(
-              onPressed: _eliminarProducto,
-              child: const Text("Eliminar producto"),
+              onPressed: _removeProduct,
+              child: const Text("Remove product"),
             ),
           ],
         ),
